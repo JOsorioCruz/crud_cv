@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Manager - Jairo Osorio Cruz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1f2937;
+            --gray: #6b7280;
+            --light: #f3f4f6;
+            --white: #ffffff;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4A90E2 0%, #87CEEB 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .profile-info h1 {
+            color: var(--dark);
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            color: var(--gray);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tech-badge {
+            background: var(--light);
+            color: var(--dark);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .project-info {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .project-info h3 {
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h2 {
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-size: 24px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 10px;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-secondary {
+            background: var(--gray);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        /* Experience List */
+        .experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .experience-item {
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .experience-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.1);
+            transform: translateX(5px);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .experience-title {
+            flex: 1;
+        }
+
+        .experience-title h3 {
+            color: var(--dark);
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .experience-title .company {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .experience-title .date {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .experience-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .experience-description {
+            color: var(--gray);
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        .experience-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .tech-tag {
+            background: var(--light);
+            color: var(--dark);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 2px solid var(--success);
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 2px solid var(--danger);
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .loading.show {
+            display: flex;
+        }
+
+        .spinner {
+            border: 4px solid var(--light);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-card .label {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .tech-stack {
+                justify-content: center;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div class="profile-section">
+            <img src="docs/1697128491403.jpeg" alt="Jairo Osorio" class="profile-image">
+            <div class="profile-info">
+                <h1>Jairo Alonso Osorio Cruz</h1>
+                <p>
+                    <strong>QA Engineer | Test Automation Specialist</strong><br>
+                    📍 San Pelayo, Córdoba, Colombia<br>
+                    📧 osoriocruzjairo@gmail.com | 📱 +573008988484<br>
+                    💼 <a href="https://www.linkedin.com/in/jairo-osorio-c-8461061b3/" target="_blank" style="color: #0077B5; text-decoration: none; font-weight: 600;">LinkedIn Profile</a>
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-badge">Java</span>
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">Selenium</span>
+                    <span class="tech-badge">Cypress</span>
+                    <span class="tech-badge">API Testing</span>
+                    <span class="tech-badge">MySQL</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-info">
+            <h3>📚 Acerca de este Proyecto</h3>
+            <p>
+                <strong>API REST CRUD - Experiencias Profesionales</strong><br>
+                Sistema de gestión de experiencias profesionales desarrollado con Node.js, Express.js y MySQL.
+                Implementa operaciones CRUD completas (Create, Read, Update, Delete) para administrar
+                la información de tu currículum vitae de manera eficiente.
+            </p>
+            <div class="tech-stack" style="margin-top: 15px;">
+                <span class="tech-badge">Node.js</span>
+                <span class="tech-badge">Express.js</span>
+                <span class="tech-badge">MySQL</span>
+                <span class="tech-badge">REST API</span>
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript ES6</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Form Card -->
+        <div class="card">
+            <h2 id="form-title">➕ Agregar Nueva Experiencia</h2>
+
+            <div id="alert-container"></div>
+
+            <form id="experience-form">
+                <input type="hidden" id="experience-id">
+
+                <div class="form-group">
+                    <label for="position">Cargo / Posición *</label>
+                    <input type="text" id="position" required placeholder="Ej: QA Engineer">
+                </div>
+
+                <div class="form-group">
+                    <label for="company">Empresa *</label>
+                    <input type="text" id="company" required placeholder="Ej: Rebus (BTI)">
+                </div>
+
+                <div class="form-group">
+                    <label for="start_date">Fecha de Inicio *</label>
+                    <input type="text" id="start_date" required placeholder="Ej: Oct 2024">
+                </div>
+
+                <div class="form-group">
+                    <label for="end_date">Fecha de Fin</label>
+                    <input type="text" id="end_date" placeholder="Ej: Present o June 2025">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Descripción *</label>
+                    <textarea id="description" required placeholder="Describe tus responsabilidades y logros..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="technologies">Tecnologías</label>
+                    <input type="text" id="technologies" placeholder="Ej: Selenium, Java, Postman, REST API">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        ✓ Guardar Experiencia
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="cancel-btn" style="display: none;">
+                        ✕ Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- List Card -->
+        <div class="card">
+            <h2>📋 Mis Experiencias Profesionales</h2>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="number" id="total-experiences">0</div>
+                    <div class="label">Total</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="api-status">🟢</div>
+                    <div class="label">API Status</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="last-update">--</div>
+                    <div class="label">Última Act.</div>
+                </div>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+            </div>
+
+            <div id="experiences-container"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Configuración de la API
+    const API_URL = 'http://localhost:3000/api/experiences';
+    let isEditing = false;
+    let currentEditId = null;
+
+    // Inicializar la aplicación
+    document.addEventListener('DOMContentLoaded', () => {
+        loadExperiences();
+        setupEventListeners();
+        checkAPIStatus();
+    });
+
+    // Configurar event listeners
+    function setupEventListeners() {
+        document.getElementById('experience-form').addEventListener('submit', handleSubmit);
+        document.getElementById('cancel-btn').addEventListener('click', resetForm);
+    }
+
+    // Verificar estado de la API
+    async function checkAPIStatus() {
+        try {
+            const response = await fetch('http://localhost:3000/');
+            if (response.ok) {
+                document.getElementById('api-status').textContent = '🟢';
+            } else {
+                document.getElementById('api-status').textContent = '🔴';
+            }
+        } catch (error) {
+            document.getElementById('api-status').textContent = '🔴';
+            showAlert('Error: No se puede conectar con la API. Verifica que el servidor esté ejecutándose en el puerto 3000.', 'error');
+        }
+    }
+
+    // Cargar todas las experiencias
+    async function loadExperiences() {
+        showLoading(true);
+        try {
+            const response = await fetch(API_URL);
+            const data = await response.json();
+
+            if (data.success) {
+                displayExperiences(data.data);
+                updateStats(data.data.length);
+            } else {
+                showAlert('Error al cargar las experiencias', 'error');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            showAlert('Error al conectar con el servidor', 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+
+    // Mostrar experiencias en el DOM
+    function displayExperiences(experiences) {
+        const container = document.getElementById('experiences-container');
+
+        if (experiences.length === 0) {
+            container.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <h3>No hay experiencias registradas</h3>
+                        <p>Agrega tu primera experiencia profesional usando el formulario</p>
+                    </div>
+                `;
+            return;
+        }
+
+        const html = experiences.map(exp => `
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">
+                            <h3>${exp.position}</h3>
+                            <p class="company">${exp.company}</p>
+                            <p class="date">${exp.start_date} - ${exp.end_date || 'Present'}</p>
+                        </div>
+                        <div class="experience-actions">
+                            <button class="btn btn-primary btn-icon" onclick="editExperience(${exp.id})">
+                                ✏️ Editar
+                            </button>
+                            <button class="btn btn-danger btn-icon" onclick="deleteExperience(${exp.id})">
+                                🗑️ Eliminar
+                            </button>
+                        </div>
+                    </div>
+                    <p class="experience-description">${exp.description}</p>
+                    ${exp.technologies ? `
+                        <div class="experience-tech">
+                            ${exp.technologies.split(',').map(tech =>
+            `<span class="tech-tag">${tech.trim()}</span>`
+        ).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+
+        container.innerHTML = `<div class="experience-list">${html}</div>`;
+    }
+
+    // Manejar envío del formulario
+    async function handleSubmit(e) {
+        e.preventDefault();
+
+        const formData = {
+            position: document.getElementById('position').value,
+            company: document.getElementById('company').value,
+            start_date: document.getElementById('start_date').value,
+            end_date: document.getElementById('end_date').value,
+            description: document.getElementById('description').value,
+            technologies: document.getElementById('technologies').value
+        };
+
+        try {
+            let response;
+            if (isEditing) {
+                response = await fetch(`${API_URL}/${currentEditId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+            } else {
+                response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+            }
+
+            const data = await response.json();
+
+            if (data.success) {
+                showAlert(
+                    isEditing ? '✓ Experiencia actualizada exitosamente' : '✓ Experiencia creada exitosamente',
+                    'success'
+                );
+                resetForm();
+                loadExperiences();
+            } else {
+                showAlert('Error: ' + data.message, 'error');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            showAlert('Error al guardar la experiencia', 'error');
+        }
+    }
+
+    // Editar experiencia
+    async function editExperience(id) {
+        try {
+            const response = await fetch(`${API_URL}/${id}`);
+            const data = await response.json();
+
+            if (data.success) {
+                const exp = data.data;
+                document.getElementById('experience-id').value = exp.id;
+                document.getElementById('position').value = exp.position;
+                document.getElementById('company').value = exp.company;
+                document.getElementById('start_date').value = exp.start_date;
+                document.getElementById('end_date').value = exp.end_date || '';
+                document.getElementById('description').value = exp.description;
+                document.getElementById('technologies').value = exp.technologies || '';
+
+                isEditing = true;
+                currentEditId = id;
+
+                document.getElementById('form-title').textContent = '✏️ Editar Experiencia';
+                document.getElementById('submit-btn').textContent = '✓ Actualizar';
+                document.getElementById('cancel-btn').style.display = 'inline-flex';
+
+                // Scroll al formulario
+                document.querySelector('.card').scrollIntoView({ behavior: 'smooth' });
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            showAlert('Error al cargar la experiencia', 'error');
+        }
+    }
+
+    // Eliminar experiencia
+    async function deleteExperience(id) {
+        if (!confirm('¿Estás seguro de que deseas eliminar esta experiencia?')) {
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_URL}/${id}`, {
+                method: 'DELETE'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                showAlert('✓ Experiencia eliminada exitosamente', 'success');
+                loadExperiences();
+            } else {
+                showAlert('Error al eliminar la experiencia', 'error');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            showAlert('Error al eliminar la experiencia', 'error');
+        }
+    }
+
+    // Resetear formulario
+    function resetForm() {
+        document.getElementById('experience-form').reset();
+        document.getElementById('experience-id').value = '';
+        isEditing = false;
+        currentEditId = null;
+
+        document.getElementById('form-title').textContent = '➕ Agregar Nueva Experiencia';
+        document.getElementById('submit-btn').textContent = '✓ Guardar Experiencia';
+        document.getElementById('cancel-btn').style.display = 'none';
+    }
+
+    // Mostrar alertas
+    function showAlert(message, type) {
+        const container = document.getElementById('alert-container');
+        const alertClass = type === 'success' ? 'alert-success' : 'alert-error';
+
+        container.innerHTML = `
+                <div class="alert ${alertClass} show">
+                    ${message}
+                </div>
+            `;
+
+        setTimeout(() => {
+            container.innerHTML = '';
+        }, 5000);
+    }
+
+    // Mostrar/ocultar loading
+    function showLoading(show) {
+        const loading = document.getElementById('loading');
+        if (show) {
+            loading.classList.add('show');
+        } else {
+            loading.classList.remove('show');
+        }
+    }
+
+    // Actualizar estadísticas
+    function updateStats(total) {
+        document.getElementById('total-experiences').textContent = total;
+        document.getElementById('last-update').textContent = new Date().toLocaleTimeString('es-ES', {
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+</script>
+</body>
+</html>
